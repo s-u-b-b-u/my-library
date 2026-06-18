@@ -7,6 +7,47 @@
     <title>My Library</title>
 </head>
 <body>
+    <h1>My Library</h1>
+
+    <dialog class="dialog-box">
+        <form action="#">
+                <p>
+                    <label for="title">Title:</label>
+                    <input
+                        type="text"
+                        id="title"
+                        name="title"
+                        required
+                    >
+                </p>
+                <p>
+                    <label for="author">Author:</label>
+                    <input
+                        type="text"
+                        id="author"
+                        name="author"
+                        required
+                    >
+                </p>
+                <p>
+                    <label for="pages">Pages:</label>
+                    <input
+                        type="number"
+                        id="pages"
+                        inputmode="numeric"
+                    >
+                </p>
+                <p>
+                    <button type="submit" class="js-add-book close-dialog" formmethod="dialog">Add</button>
+                </p>
+        
+        </form>
+        <button class="close-dialog">cancel</button>
+    </dialog>
+    
+    <button class="open-dialog">+</button>
+
+
     
     <script src="./scripts.js"></script>
 </body>
