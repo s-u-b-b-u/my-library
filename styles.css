@@ -8,3 +8,56 @@ form {
     padding: 20px;
 }
 
+
+.main {
+}
+
+
+/*----- books display section styles*/
+
+.books-shelf {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    /* gap: max(30px, 5%); */
+    row-gap: max(20px, 20%);
+}
+
+/*----- card styles -------*/
+
+.book-card {
+    border: 2px solid whitesmoke;
+    border-radius: 20px;
+    width: 300px;
+    height: 200px;
+    
+    display: flex;
+    flex-direction: column;
+
+    transition: all 500ms ease-in-out;
+}
+
+.book-card:hover {
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    transform: translateY(-10px);
+}
+
+
+.card-content {
+    padding: 10px 20px 6px 20px;
+}
+
+.title {
+    font-size: 2rem;
+}
+
+.author {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+}
+
+.pages {
+    font-size: 0.8rem;
+}
+
+
