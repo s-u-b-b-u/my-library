@@ -13,6 +13,8 @@
     
         <dialog class="dialog-box">
             <form action="#">
+                <fieldset class="book-details">
+                    <Legend class="legend">Book Details</Legend>
                     <p>
                         <label for="title">Title:</label>
                         <input
@@ -39,15 +41,18 @@
                             inputmode="numeric"
                         >
                     </p>
+                </fieldset>
+                <fieldset class="form-buttons">
                     <p>
                         <button type="submit" class="js-add-book close-dialog" formmethod="dialog">Add</button>
                     </p>
             
+                    <p><button type="button" class="close-dialog">cancel</button></p>
+                </fieldset>
             </form>
-            <button class="close-dialog">cancel</button>
         </dialog>
         
-        <button class="open-dialog">+</button>
+        <button class="open-dialog add-book-button">+</button>
 
     </section>
 

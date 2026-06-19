@@ -1,3 +1,5 @@
+
+
 :root {
   /* neutral grayscale, cool-toned (slight blue bias), step by lightness */
   --gray-950: hsl(220, 8%, 6%);   /* near-black, page background */
@@ -31,23 +33,119 @@ h1 {
     color: var(--text-primary);
 }
 
-form {
-    padding: 20px;
-}
-
 .header {
     margin-bottom: 20px;
     border-bottom: 1px solid var(--border-default);
+
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
 }
+
+.add-book-button {
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    border: 1px solid var(--border-default);
+    padding: 10px 40px 10px 40px;
+    border-radius: 30px;
+    font-size: 1.8rem;
+}
+
+.add-book-button:hover {
+    cursor: pointer;
+    background-color: var(--bg-surface-hover);
+}
+
+
+/* ---------------- dialog sytles / form ----------*/
+
+
+dialog {
+    background-color: var(--bg-page);
+    border: 1px solid var(--border-default);
+
+    color: var(--text-primary);
+    font-size: 1.3rem;
+
+    height: max-content;
+}
+
+dialog::backdrop {
+    background-image: linear-gradient(
+        rgb(0, 0, 0)
+    );
+    opacity: 0.9;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+.legend {
+    font-size: 2rem;
+    color: var(--text-primary);
+}
+
+label {
+    font-size: 1.4rem;
+    color: var(--gray-300);
+}
+
+form input {
+    font-family: inherit;
+    padding: 5px 10px;
+    background-color: var(--white);
+    color: var(--gray-950);
+    font-size: 1rem;
+}
+
+fieldset {
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+.form-buttons {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-around;
+    flex-direction: row-reverse;
+}
+
+.form-buttons button{
+    font-size: 1.2rem;
+    padding: 10px 20px;
+    border-radius: 30px;
+    border: 1px solid var(--border-default);
+    background-color: var(--bg-surface-hover);
+    color: var(--white);
+}
+
+.form-buttons button:hover {
+    cursor: pointer;
+    background-color: var(--bg-surface);
+}
+
+/*------------------------  Main section  --------------------------*/
+
+.main {
+    padding: 1vh 7vw;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
 
 /*----- books display section styles*/
 
 .books-shelf {
     display: flex;
     flex-wrap: wrap;
-    gap: 30px;
+    gap: 2vw;
+    justify-content: center;
     /* gap: max(30px, 5%); */
-    row-gap: max(20px, 20%);
+    row-gap: max(20px, 3rem);
 }
 
 /*----- card styles -------*/
@@ -62,7 +160,6 @@ form {
 
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
     transition: all 500ms ease-in-out;
 }
 
@@ -79,6 +176,10 @@ form {
     gap: 4px;
 }
 
+.card-content > * {
+    margin-bottom: 0.5rem;
+}
+
 .title {
     font-size: 1.8rem;
     color: var(--text-primary);
@@ -93,17 +194,18 @@ form {
 }
 
 .actions {
+    margin-top: auto;
     display: flex;
     justify-content: space-between;
 }
 
 .remove-book, 
 .read-status {
-    color: var(--gray-300);
+    color: var(--gray-400);
     font-weight: 900;
     font-size: 1rem;
-    border: 1px solid;
-    background-color: var(--bg-surface);
+    border: 1px solid var(--border-default);
+    background-color: var(--bg-surface-hover);
     border-radius: 20px;
     padding: 10px 20px;
 }
@@ -111,6 +213,6 @@ form {
 .read-status:hover ,
 .remove-book:hover {
     cursor: pointer;
-    background-color: var(--bg-surface-hover);
+    background-color: var(--bg-surface);
 }
 

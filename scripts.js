@@ -68,6 +68,7 @@ openDialogButton.addEventListener('click', () => {
 closeDialogButtons.forEach((button)=> {
     button.addEventListener('click', () => {
         dialogBox.close();
+        form.reset();
     })
 })
 
@@ -97,7 +98,7 @@ bookCardDisplayContainer.addEventListener('click', (event) => {
     myLibrary.forEach((book) => {
         if (book.id === button.dataset.bookId) {
             book.toggleReadStatus();
-            button.textContent = (book.isRead)? "Finished" : "Unread";
+            button.textContent = (book.isRead)? "Unread" : "Read";
         }
     })
 })
@@ -124,7 +125,7 @@ function render() {
                     class="read-status js-read-status" 
                     data-book-id="${book.id}" 
                     data-is-read="${book.isRead}"
-                    >Mark Finished</button>
+                    >Read</button>
             </div>
         </div>
         `
