@@ -1,4 +1,23 @@
-const myLibrary = [];
+let myLibrary = [
+    {
+        id: crypto.randomUUID(),
+        title: "Book1",
+        author: "Author1",
+        pages: 123
+    },
+    {
+        id: crypto.randomUUID(),
+        title: "Book2",
+        author: "Author2",
+        pages: 124
+    },
+    {
+        id: crypto.randomUUID(),
+        title: "Book3",
+        author: "Author3",
+        pages: 126
+    }
+];
 
 // DOM containers
 
@@ -15,7 +34,9 @@ const closeDialogButtons = document.querySelectorAll('.close-dialog');
 
 const bookCardDisplayContainer = document.querySelector('.js-books-shelf');
 
-// Book constructor 
+
+
+// Book constructor
 
 function Book(title, author, pages) {
     this.id = crypto.randomUUID();
@@ -25,7 +46,7 @@ function Book(title, author, pages) {
 }
 
 
-function addBookToLibrary(event) {
+function addBookToLibrary() {
 
     const title = titleInput.value;
     const author = authorInput.value;
@@ -33,8 +54,15 @@ function addBookToLibrary(event) {
 
     myLibrary.push(new Book(title, author, pages));
 
-    generateCardsHTML(myLibrary)
+    form.reset();
+
+    render();
 }
+
+
+render();
+
+//---------------------------- Listeners ------------------------------
 
 // stop form submit default behaviour
 
@@ -42,20 +70,39 @@ form.addEventListener('submit', (event) => {
     event.preventDefault();
 })
 addBookButton.addEventListener('click', addBookToLibrary)
-openDialogButton.addEventListener('click', (event) => {
+openDialogButton.addEventListener('click', () => {
     dialogBox.showModal();
 })
 
 
+// event bubbling , event delegation
+
+// instead attaching listeners to every remove button we used attached a listener to the parent
+// and bubbled the event upwards until it reaches the parent. 
+
+bookCardDisplayContainer.addEventListener('click' ,(event)=> {
+    const button = event.target.closest('.js-remove-book');
+  
+    // Guard clause: if the click wasn't inside an .action-btn, ignore it
+    if (!button) return;
+    
+    myLibrary = myLibrary.
+        filter((book) => book.id !== button.dataset.bookId);    
+    render();
+})
 
 closeDialogButtons.forEach((button)=> {
-    button.addEventListener('click', (event) => {
+    button.addEventListener('click', () => {
         dialogBox.close();
     })
 })
 
-function generateCardsHTML(myLibrary) {
-    let booksCardHTML = ` `;
+
+
+// -----------------------------------  functions -----------------
+
+function render() {
+    let booksCardHTML = ``;
     myLibrary.forEach((book) => {
         booksCardHTML += `
         <div class="book-card">
@@ -65,13 +112,15 @@ function generateCardsHTML(myLibrary) {
                 <div class="author">${book.author}</div>
                 <div class="pages">${book.pages} pages</div>
             </div>
-        </div>
+            <div>
+                <button data-book-id= "${book.id}" class="remove-book js-remove-book">Remove</button>
+                </div>
+                </div>
         `
     })
-
-    renderBooksCards(booksCardHTML);
-}
-
-function renderBooksCards(booksCardHTML) {
+    
     bookCardDisplayContainer.innerHTML = booksCardHTML; 
 }
+
+
+
