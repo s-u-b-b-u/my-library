@@ -43,8 +43,14 @@ function Book(title, author, pages) {
     this.title = title;
     this.author = author;
     this.pages = pages;
+    this.isRead = false;
 }
 
+// prototypes
+
+Book.prototype.toggleReadStatus =  function() {
+    this.isRead = !this.isRead;
+}
 
 function addBookToLibrary() {
 
@@ -68,10 +74,16 @@ render();
 
 form.addEventListener('submit', (event) => {
     event.preventDefault();
+    addBookToLibrary();
 })
-addBookButton.addEventListener('click', addBookToLibrary)
 openDialogButton.addEventListener('click', () => {
     dialogBox.showModal();
+})
+
+closeDialogButtons.forEach((button)=> {
+    button.addEventListener('click', () => {
+        dialogBox.close();
+    })
 })
 
 
@@ -83,7 +95,7 @@ openDialogButton.addEventListener('click', () => {
 bookCardDisplayContainer.addEventListener('click' ,(event)=> {
     const button = event.target.closest('.js-remove-book');
   
-    // Guard clause: if the click wasn't inside an .action-btn, ignore it
+    // Guard clause: if the click wasn't inside an .js-remove-book, ignore it
     if (!button) return;
     
     myLibrary = myLibrary.
@@ -91,11 +103,21 @@ bookCardDisplayContainer.addEventListener('click' ,(event)=> {
     render();
 })
 
-closeDialogButtons.forEach((button)=> {
-    button.addEventListener('click', () => {
-        dialogBox.close();
+
+bookCardDisplayContainer.addEventListener('click', (event) => {
+    const button = event.target.closest('.js-read-status');
+
+    if (!button) return;
+
+    myLibrary.forEach((book) => {
+        if (book.id === button.dataset.bookId) {
+            book.toggleReadStatus();
+            console.log(book.isRead);
+        }
     })
 })
+
+
 
 
 
@@ -114,13 +136,13 @@ function render() {
             </div>
             <div>
                 <button data-book-id= "${book.id}" class="remove-book js-remove-book">Remove</button>
-                </div>
-                </div>
+                <button class="js-read-status" data-book-id="${book.id}">Read</button>
+            </div>
+        </div>
         `
     })
     
     bookCardDisplayContainer.innerHTML = booksCardHTML; 
 }
-
 
 
