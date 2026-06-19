@@ -129,14 +129,13 @@ function render() {
         booksCardHTML += `
         <div class="book-card">
             <div class="card-content">
-                <div class="title">${book.title}
-                </div>
+                <div class="title">${book.title}</div>
                 <div class="author">${book.author}</div>
                 <div class="pages">${book.pages} pages</div>
             </div>
-            <div>
+            <div class="actions">
                 <button data-book-id= "${book.id}" class="remove-book js-remove-book">Remove</button>
-                <button class="js-read-status" data-book-id="${book.id}">Read</button>
+                <button class="read-status js-read-status" data-book-id="${book.id}">Read</button>
             </div>
         </div>
         `
