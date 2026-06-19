@@ -1,22 +1,4 @@
 let myLibrary = [
-    {
-        id: crypto.randomUUID(),
-        title: "Book1",
-        author: "Author1",
-        pages: 123
-    },
-    {
-        id: crypto.randomUUID(),
-        title: "Book2",
-        author: "Author2",
-        pages: 124
-    },
-    {
-        id: crypto.randomUUID(),
-        title: "Book3",
-        author: "Author3",
-        pages: 126
-    }
 ];
 
 // DOM containers
@@ -34,8 +16,6 @@ const closeDialogButtons = document.querySelectorAll('.close-dialog');
 
 const bookCardDisplayContainer = document.querySelector('.js-books-shelf');
 
-
-
 // Book constructor
 
 function Book(title, author, pages) {
@@ -51,6 +31,11 @@ function Book(title, author, pages) {
 Book.prototype.toggleReadStatus =  function() {
     this.isRead = !this.isRead;
 }
+
+
+myLibrary.push(new Book("Until Love Sets us Apart", "Adithya R. Nighhot", 199));
+myLibrary.push(new Book("The Deal", "Elle Kennedy",278));
+myLibrary.push(new Book("Half Girlfriend", "Chethan Bhagath", 400));
 
 function addBookToLibrary() {
 
@@ -112,7 +97,7 @@ bookCardDisplayContainer.addEventListener('click', (event) => {
     myLibrary.forEach((book) => {
         if (book.id === button.dataset.bookId) {
             book.toggleReadStatus();
-            console.log(book.isRead);
+            button.textContent = (book.isRead)? "Finished" : "Unread";
         }
     })
 })
@@ -135,7 +120,11 @@ function render() {
             </div>
             <div class="actions">
                 <button data-book-id= "${book.id}" class="remove-book js-remove-book">Remove</button>
-                <button class="read-status js-read-status" data-book-id="${book.id}">Read</button>
+                <button 
+                    class="read-status js-read-status" 
+                    data-book-id="${book.id}" 
+                    data-is-read="${book.isRead}"
+                    >Mark Finished</button>
             </div>
         </div>
         `
