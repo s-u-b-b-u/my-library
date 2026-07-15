@@ -44,10 +44,7 @@ function addBookToLibrary() {
     const pages = Number(pagesInput.value);
 
     myLibrary.push(new Book(title, author, pages));
-
-    form.reset();
-
-    render();
+    
 }
 
 
@@ -60,6 +57,8 @@ render();
 form.addEventListener('submit', (event) => {
     event.preventDefault();
     addBookToLibrary();
+    form.reset()
+    render();
 })
 openDialogButton.addEventListener('click', () => {
     dialogBox.showModal();
