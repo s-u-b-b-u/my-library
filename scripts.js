@@ -56,8 +56,11 @@ render();
 
 form.addEventListener('submit', (event) => {
     event.preventDefault();
+})
+
+addBookButton.addEventListener('click', (event)=> {
     addBookToLibrary();
-    form.reset()
+    form.reset();
     render();
 })
 openDialogButton.addEventListener('click', () => {
